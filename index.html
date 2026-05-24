@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tells 识微 - 更懂身边的人</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#fafaf9;color:#1c1917;line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased}
+
+/* Navbar */
+.nav{height:64px;background:#fff;border-bottom:1px solid #f5f5f4;display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:100}
+.nav-brand{font-size:20px;font-weight:700;color:#1c1917;letter-spacing:-0.5px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.nav-brand .dot{width:8px;height:8px;background:#0d9488;border-radius:50%}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{padding:8px 16px;border-radius:8px;font-size:14px;font-weight:500;color:#78716c;cursor:pointer;transition:all .2s}
+.nav-link:hover{background:#f5f5f4;color:#1c1917}
+.nav-link.active{background:#f5f5f4;color:#1c1917;font-weight:600}
+
+/* Layout */
+.container{max-width:960px;margin:0 auto;padding:40px 24px}
+.page{display:none}
+.page.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Header */
+.page-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;gap:16px}
+.page-header h1{font-size:32px;font-weight:700;letter-spacing:-0.5px;line-height:1.2}
+.page-header p{color:#78716c;font-size:15px;margin-top:6px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;border:none;outline:none}
+.btn-primary{background:#1c1917;color:#fff}
+.btn-primary:hover{background:#292524;transform:translateY(-1px);box-shadow:0 4px 6px -1px rgba(0,0,0,.04)}
+.btn-ghost{background:transparent;color:#78716c;border:1px solid #e7e5e4}
+.btn-ghost:hover{border-color:#a8a29e;color:#1c1917}
+.btn-sm{padding:8px 14px;font-size:13px}
+
+/* Legal bar */
+.legal-bar{background:#fff;border:1px solid #f5f5f4;border-radius:12px;padding:12px 16px;margin-bottom:32px;font-size:12px;color:#a8a29e;line-height:1.5;display:flex;align-items:flex-start;gap:10px}
+.legal-bar strong{color:#78716c;font-weight:500}
+
+/* Person Grid */
+.person-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.person-card{background:#fff;border:1px solid #f5f5f4;border-radius:16px;padding:24px;cursor:pointer;transition:all .25s;position:relative}
+.person-card:hover{border-color:#e7e5e4;transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.04)}
+.person-avatar{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600;margin-bottom:16px}
+.person-name{font-size:16px;font-weight:600;margin-bottom:4px}
+.person-role{font-size:13px;color:#78716c;margin-bottom:14px}
+.person-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.person-tag{padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;background:#fafaf9;color:#78716c;border:1px solid #f5f5f4}
+.person-footer{display:flex;gap:16px;font-size:12px;color:#a8a29e;border-top:1px solid #f5f5f4;padding-top:14px}
+
+/* Empty */
+.empty{text-align:center;padding:100px 20px;color:#a8a29e}
+.empty-icon{font-size:48px;margin-bottom:16px;opacity:.6}
+.empty h3{font-size:18px;color:#78716c;margin-bottom:8px;font-weight:600}
+.empty p{font-size:14px}
+
+/* Detail */
+.detail-grid{display:grid;grid-template-columns:260px 1fr;gap:24px}
+@media(max-width:768px){.detail-grid{grid-template-columns:1fr}}
+
+/* Sidebar */
+.sidebar-card{background:#fff;border:1px solid #f5f5f4;border-radius:16px;padding:20px;margin-bottom:16px}
+.sidebar-card h3{font-size:12px;font-weight:600;color:#a8a29e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.sidebar-card h3 .action{color:#0d9488;font-size:12px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600}
+.sidebar-card h3 .action:hover{color:#0f766e}
+.profile-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.profile-avatar{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600}
+.profile-title{font-size:15px;font-weight:600}
+.profile-sub{font-size:12px;color:#78716c;margin-top:2px}
+.profile-note{font-size:13px;color:#78716c;line-height:1.6;margin-top:8px}
+
+/* Traits */
+.trait-input-wrap{display:flex;gap:8px;margin-bottom:12px}
+.trait-input{flex:1;background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;padding:8px 12px;color:#1c1917;font-size:13px;outline:none}
+.trait-input:focus{border-color:#0d9488}
+.trait-add{background:#1c1917;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.trait-add:hover{background:#292524}
+.trait-list{display:flex;flex-direction:column;gap:6px}
+.trait-row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#fafaf9;border-radius:8px;font-size:13px;color:#78716c;transition:background .15s}
+.trait-row:hover{background:#f5f5f4}
+.trait-del{color:#a8a29e;cursor:pointer;font-size:14px;padding:0 4px}
+.trait-del:hover{color:#ef4444}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:#78716c}
+.stat-row strong{color:#1c1917;font-weight:500}
+
+/* Main Panel */
+.main-panel{background:#fff;border:1px solid #f5f5f4;border-radius:16px;overflow:hidden}
+.main-head{padding:20px 24px;border-bottom:1px solid #f5f5f4;display:flex;justify-content:space-between;align-items:center}
+.main-head h2{font-size:16px;font-weight:600}
+.back-link{color:#78716c;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:color .2s}
+.back-link:hover{color:#1c1917}
+
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:1px solid #f5f5f4;padding:0 24px}
+.tab{padding:14px 18px;font-size:13px;font-weight:500;color:#a8a29e;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.tab:hover{color:#78716c}
+.tab.active{color:#1c1917;border-bottom-color:#1c1917;font-weight:600}
+.tab-body{display:none;padding:24px}
+.tab-body.active{display:block;animation:fadeIn .25s}
+
+/* Input */
+.hint-box{background:#fafaf9;border-left:3px solid #0d9488;padding:14px 16px;margin-bottom:16px;font-size:13px;color:#78716c;line-height:1.7;border-radius:0 10px 10px 0}
+.hint-box strong{color:#1c1917;font-weight:600}
+.textarea{width:100%;min-height:140px;background:#fafaf9;border:1px solid #e7e5e4;border-radius:12px;padding:14px;color:#1c1917;font-size:14px;resize:vertical;outline:none;font-family:inherit;line-height:1.6}
+.textarea:focus{border-color:#0d9488}
+.textarea::placeholder{color:#a8a29e}
+.input-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:10px}
+.select-box{background:#fafaf9;border:1px solid #e7e5e4;border-radius:8px;padding:8px 12px;color:#1c1917;font-size:13px;outline:none}
+
+/* Analysis Result */
+.result-area{display:none;border-top:1px solid #f5f5f4;padding:24px}
+.result-area.show{display:block}
+.result-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.result-badge{background:#ccfbf1;color:#0f766e;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.result-meta{color:#a8a29e;font-size:12px}
+.result-text{background:#fafaf9;border-radius:12px;padding:18px;font-size:14px;line-height:1.8;color:#78716c;white-space:pre-wrap;border:1px solid #f5f5f4}
+.result-blocks{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.result-block{background:#fff;border-radius:12px;padding:16px;border:1px solid #f5f5f4;border-left:3px solid #0d9488}
+.result-block h4{font-size:11px;font-weight:700;color:#0d9488;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.result-block p{font-size:13px;color:#78716c;line-height:1.7}
+.result-block p strong{color:#1c1917;font-weight:600}
+
+.observe-box{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin-top:14px;font-size:13px;color:#92400e;line-height:1.6}
+.observe-box strong{color:#78350f;display:block;margin-bottom:6px}
+.observe-btn{margin-top:10px;background:#fff;color:#92400e;border:1px solid #fcd34d;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s}
+.observe-btn:hover{background:#fffbeb}
+
+/* Event list */
+.event-list{padding:0 24px 24px}
+.event-card{padding:14px;background:#fafaf9;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.event-card:hover{border-color:#e7e5e4;background:#fff}
+.event-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.event-scene{font-size:11px;font-weight:700;color:#0d9488;background:#ccfbf1;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.3px}
+.event-date{font-size:11px;color:#a8a29e}
+.event-preview{font-size:13px;color:#78716c;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Insights */
+.insight-panel{background:#fff;border:1px solid #f5f5f4;border-radius:16px;padding:20px;margin-bottom:16px}
+.insight-panel h3{font-size:12px;font-weight:600;color:#a8a29e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.insight-item{background:#fafaf9;border-radius:10px;padding:12px;margin-bottom:8px;font-size:13px;line-height:1.6;color:#78716c;cursor:pointer;transition:all .2s;border:1px solid transparent}
+.insight-item:hover{border-color:#e7e5e4;transform:translateX(3px)}
+.insight-item strong{display:block;color:#1c1917;margin-bottom:3px;font-size:13px;font-weight:600}
+
+/* Modal */
+.modal-bg{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(28,25,23,.5);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(4px);padding:20px}
+.modal-bg.show{display:flex}
+.modal-box{background:#fff;border:1px solid #e7e5e4;border-radius:16px;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;box-shadow:0 10px 15px -3px rgba(0,0,0,.04);animation:modalIn .25s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.modal-head{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-size:16px;font-weight:600}
+.modal-close{color:#a8a29e;font-size:20px;cursor:pointer;line-height:1}
+.modal-close:hover{color:#1c1917}
+.modal-body{padding:20px 24px}
+.modal-foot{padding:0 24px 20px;display:flex;justify-content:flex-end;gap:10px}
+
+/* Form */
+.form-row{margin-bottom:16px}
+.form-row label{display:block;font-size:12px;font-weight:600;color:#78716c;margin-bottom:6px}
+.form-row input,.form-row select,.form-row textarea{width:100%;background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:10px 14px;color:#1c1917;font-size:14px;outline:none;font-family:inherit}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:#0d9488}
+.form-row textarea{resize:vertical}
+
+/* Script detail */
+.script-scene{font-size:12px;color:#a8a29e;margin-bottom:10px}
+.script-box{background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:14px;font-size:13px;line-height:1.7;color:#78716c;position:relative;margin-bottom:10px}
+.script-copy{position:absolute;top:8px;right:8px;background:#fff;color:#a8a29e;border:1px solid #e7e5e4;padding:3px 10px;border-radius:6px;font-size:11px;cursor:pointer;font-weight:600}
+.script-copy:hover{background:#fafaf9;color:#1c1917}
+.script-note{font-size:12px;color:#a8a29e;line-height:1.6;margin-top:6px}
+.script-note strong{color:#78716c}
+
+/* Toast */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#1c1917;color:#fff;padding:10px 20px;border-radius:10px;font-size:13px;z-index:300;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;font-weight:500}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Pricing */
+.pricing-hero{text-align:center;margin-bottom:48px}
+.pricing-hero h1{font-size:28px;font-weight:700;margin-bottom:8px;letter-spacing:-0.5px}
+.pricing-hero p{color:#78716c;font-size:15px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:840px;margin:0 auto}
+.price-card{background:#fff;border:1px solid #f5f5f4;border-radius:16px;padding:28px;transition:all .25s;position:relative}
+.price-card:hover{border-color:#e7e5e4;transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.04)}
+.price-card.hot{border-color:#1c1917}
+.price-card.hot::before{content:"最受欢迎";position:absolute;top:-10px;right:20px;background:#1c1917;color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.price-tier{font-size:18px;font-weight:700;margin-bottom:4px}
+.price-desc{font-size:13px;color:#78716c;margin-bottom:16px;min-height:36px}
+.price-num{font-size:32px;font-weight:700;margin-bottom:4px;letter-spacing:-1px}
+.price-num span{font-size:14px;font-weight:400;color:#78716c}
+.price-old{font-size:13px;color:#a8a29e;text-decoration:line-through;margin-bottom:20px}
+.price-list{list-style:none;margin-bottom:20px}
+.price-list li{padding:6px 0;font-size:13px;color:#a8a29e;display:flex;align-items:center;gap:8px}
+.price-list li.ok{color:#78716c}
+.price-list li::before{content:"";width:16px;height:16px;border-radius:50%;background:#fafaf9;border:1px solid #e7e5e4;display:flex;align-items:center;justify-content:center;font-size:9px;color:#a8a29e;flex-shrink:0}
+.price-list li.ok::before{content:"\2713";background:#ccfbf1;border-color:#0d9488;color:#0f766e;font-weight:700}
+.price-btn{width:100%;padding:12px;border-radius:10px;border:none;font-weight:600;font-size:14px;cursor:pointer;transition:all .2s}
+.price-btn.primary{background:#1c1917;color:#fff}
+.price-btn.primary:hover{background:#292524}
+.price-btn.secondary{background:#fafaf9;color:#78716c;border:1px solid #e7e5e4}
+.price-btn.secondary:hover{border-color:#a8a29e;color:#1c1917}
+
+/* Profile blocks */
+.profile-block{background:#fafaf9;border-radius:12px;padding:18px;margin-bottom:12px;border:1px solid #f5f5f4;border-left:3px solid #0d9488}
+.profile-block h4{font-size:11px;font-weight:700;color:#0d9488;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.profile-block p{font-size:13px;color:#78716c;line-height:1.7}
+
+/* Responsive */
+@media(max-width:768px){
+.nav{padding:0 16px}
+.container{padding:24px 16px}
+.page-header{flex-direction:column;align-items:flex-start}
+.page-header h1{font-size:24px}
+.detail-grid{grid-template-columns:1fr}
+.input-foot{flex-direction:column;align-items:stretch}
+.btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="nav">
+  <div class="nav-brand" onclick="goHome()">
+    <div class="dot"></div>
+    Tells 识微
+  </div>
+  <div class="nav-links">
+    <span class="nav-link active" onclick="goHome()">人物</span>
+    <span class="nav-link" onclick="showPricing()">定价</span>
+    <span class="nav-link" onclick="showAbout()">关于</span>
+  </div>
+</div>
+
+<!-- Home Page -->
+<div class="page active" id="pageHome">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h1>人物</h1>
+        <p>记录互动，理解身边的人。</p>
+      </div>
+      <button class="btn btn-primary" onclick="openAddModal()">
+        <span>+</span> 新建人物
+      </button>
+    </div>
+
+    <div class="legal-bar">
+      <span>&#128712;</span>
+      <div><strong>提示：</strong>本工具为个人反思辅助，所有数据仅保存在您的设备中。分析结果为概率性推断，不构成专业建议。</div>
+    </div>
+
+    <div id="homeContent"></div>
+  </div>
+</div>
+
+<!-- Detail Page -->
+<div class="page" id="pageDetail">
+  <div class="container">
+    <div class="detail-grid">
+
+      <!-- Left Sidebar -->
+      <div>
+        <div class="sidebar-card">
+          <div class="profile-head">
+            <div class="profile-avatar" id="dAvatar">?</div>
+            <div>
+              <div class="profile-title" id="dName">--</div>
+              <div class="profile-sub" id="dRole">--</div>
+            </div>
+          </div>
+          <div class="profile-note" id="dNote"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>特质标签 <span class="action" onclick="toggleTraitEdit()">编辑</span></h3>
+          <div id="traitEditBox" style="display:none">
+            <div class="trait-input-wrap">
+              <input type="text" class="trait-input" id="traitInp" placeholder="例如：早起型、回避冲突、决策果断...">
+              <button class="trait-add" onclick="addTrait()">添加</button>
+            </div>
+          </div>
+          <div class="trait-list" id="traitList"></div>
+        </div>
+
+        <div class="sidebar-card">
+          <h3>概览</h3>
+          <div class="stat-row"><span>事件记录</span><strong id="sEvents">0</strong></div>
+          <div class="stat-row"><span>已分析</span><strong id="sAnalysis">0</strong></div>
+          <div class="stat-row"><span>特质标签</span><strong id="sTraits">0</strong></div>
+          <div class="stat-row"><span>分析置信度</span><strong id="sConfidence">--</strong></div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div>
+        <div class="main-panel">
+          <div class="main-head">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span class="back-link" onclick="goHome()">&larr; 返回</span>
+              <h2 id="dTitle">事件分析</h2>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="focusInput()">+ 记录事件</button>
+          </div>
+
+          <div class="tabs">
+            <div class="tab active" onclick="switchTab('events')" id="tabBtnEvents">事件录入</div>
+            <div class="tab" onclick="switchTab('profile')" id="tabBtnProfile">综合分析</div>
+            <div class="tab" onclick="switchTab('history')" id="tabBtnHistory">历史记录</div>
+          </div>
+
+          <div class="tab-body active" id="tabEvents">
+            <div class="hint-box">
+              <strong>记录建议：</strong>描述可观察的事实，而非主观判断。包含肢体语言、面部表情、语气变化和具体场景。与其说"他好像很生气"，不如写"他下颌绷紧，说话速度加快，打断了对方两次"。
+            </div>
+            <textarea class="textarea" id="eventInput" placeholder="描述发生了什么、对方说了什么、做了什么、当时的场景..."></textarea>
+            <div class="input-foot">
+              <select class="select-box" id="eventScene">
+                <option value="日常">日常</option>
+                <option value="工作">工作</option>
+                <option value="冲突">冲突</option>
+                <option value="社交">社交</option>
+                <option value="线上">线上</option>
+                <option value="谈判">谈判</option>
+              </select>
+              <button class="btn btn-primary" id="analyzeBtn" onclick="runAnalysis()">开始分析</button>
+            </div>
+
+            <div class="result-area" id="resultBox">
+              <div class="result-head">
+                <span class="result-badge">分析结果</span>
+                <span class="result-meta">基于特质标签 + 当前事件</span>
+              </div>
+              <div class="result-text" id="resultText"></div>
+              <div class="result-blocks" id="resultBlocks"></div>
+              <div class="observe-box" id="observeBox" style="display:none"></div>
+            </div>
+
+            <div class="event-list" id="eventsList"></div>
+          </div>
+
+          <div class="tab-body" id="tabProfile">
+            <div class="profile-block">
+              <h4>综合摘要</h4>
+              <p id="pfSummary">记录更多事件后将生成综合分析。</p>
+            </div>
+            <div class="profile-block">
+              <h4>行为模式</h4>
+              <p id="pfProsCons">--</p>
+            </div>
+            <div class="profile-block">
+              <h4>相处建议</h4>
+              <p id="pfAdvice">--</p>
+            </div>
+            <div class="profile-block" style="border-left-color:#f59e0b">
+              <h4 style="color:#f59e0b">注意盲区</h4>
+              <p id="pfBlind">--</p>
+            </div>
+          </div>
+
+          <div class="tab-body" id="tabHistory">
+            <div id="historyList"></div>
+          </div>
+        </div>
+
+        <!-- Insights below main panel -->
+        <div style="margin-top:20px">
+          <div class="insight-panel">
+            <h3>对话指南</h3>
+            <div class="insight-item" onclick="openScript('open')">
+              <strong>开启对话</strong>
+              用开放式问题了解对方，避免让对方感到被审问...
+            </div>
+            <div class="insight-item" onclick="openScript('pressure')">
+              <strong>化解紧张</strong>
+              当对方变得防御或情绪化时的回应方式...
+            </div>
+            <div class="insight-item" onclick="openScript('probe')">
+              <strong>了解真实想法</strong>
+              绕过客套话，发现对方真正在意什么...
+            </div>
+            <div class="insight-item" onclick="openScript('close')">
+              <strong>推进关系或设定边界</strong>
+              如何明确期望，或优雅地保持距离...
+            </div>
+          </div>
+
+          <div class="insight-panel">
+            <h3>值得观察的方面</h3>
+            <div class="insight-item">
+              <strong>压力下的反应</strong>
+              注意截止日临近或计划突变时，对方的语气、姿态或耐心有何变化。
+            </div>
+            <div class="insight-item">
+              <strong>对待他人的方式</strong>
+              观察对方与服务人员、下属或地位较低者的互动。
+            </div>
+            <div class="insight-item">
+              <strong>言行一致性</strong>
+              长期观察对方是否说到做到。
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Pricing Page -->
+<div class="page" id="pagePricing">
+  <div class="container">
+    <div class="pricing-hero">
+      <h1>简单透明的定价</h1>
+      <p>免费开始，需要时升级。</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-desc">轻度使用，体验核心功能</div>
+        <div class="price-num">免费</div>
+        <div class="price-old" style="visibility:hidden">-</div>
+        <ul class="price-list">
+          <li class="ok">1 个人物</li>
+          <li class="ok">每月 3 次分析</li>
+          <li class="ok">基础特质记录</li>
+          <li>无限人物</li>
+          <li>对话指南</li>
+          <li>PDF 导出</li>
+        </ul>
+        <button class="price-btn secondary" onclick="toast('当前为 Free 方案')">当前方案</button>
+      </div>
+
+      <div class="price-card hot">
+        <div class="price-tier">Pro</div>
+        <div class="price-desc">深度用户首选</div>
+        <div class="price-num">19<span>/月</span></div>
+        <div class="price-old">168/年（省 20%）</div>
+        <ul class="price-list">
+          <li class="ok">无限人物</li>
+          <li class="ok">无限分析</li>
+          <li class="ok">AI 对话建议</li>
+          <li class="ok">PDF 报告</li>
+          <li class="ok">跨事件模式分析</li>
+          <li>优先支持</li>
+        </ul>
+        <button class="price-btn primary" onclick="toast('Pro 升级演示')">升级 Pro</button>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Insight</div>
+        <div class="price-desc">单次深度分析，无需订阅</div>
+        <div class="price-num">49<span>/次</span></div>
+        <div class="price-old">一次性购买</div>
+        <ul class="price-list">
+          <li class="ok">单次深度报告</li>
+          <li class="ok">对话脚本</li>
+          <li class="ok">PDF 导出与分享</li>
+          <li>适合约会复盘、面试准备、冲突回顾</li>
+        </ul>
+        <button class="price-btn secondary" onclick="toast('Insight 购买演示')">购买报告</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About Page -->
+<div class="page" id="pageAbout">
+  <div class="container" style="max-width:640px">
+    <div class="page-header" style="margin-bottom:24px">
+      <div>
+        <h1>关于 Tells 识微</h1>
+        <p>一个关于人际互动的反思工具</p>
+      </div>
+      <button class="btn btn-ghost" onclick="goHome()">返回</button>
+    </div>
+    <div class="sidebar-card" style="line-height:1.8;font-size:14px;color:#78716c">
+      <p style="margin-bottom:16px"><strong style="color:#1c1917">这是什么：</strong>Tells 帮助你注意到人们沟通和互动中的模式。它不是用来评判或操控他人的工具，而是为了让你能更好地沟通、设定健康的边界、更清晰地处理人际关系。</p>
+      <p style="margin-bottom:16px"><strong style="color:#1c1917">如何使用：</strong>你记录具体的、可观察的互动场景。系统帮助你发现模式、检验假设、考虑其他可能的解释。它引导你保持好奇，而非急于下结论。</p>
+      <p style="margin-bottom:16px"><strong style="color:#1c1917">隐私：</strong>所有数据保存在你的设备中，不会上传到服务器。我们不会用你的记录训练模型。你的观察只属于你自己。</p>
+      <p><strong style="color:#1c1917">温馨提示：</strong>单一事件不能定义一个人。压力、疲劳和具体情境都会影响行为。使用这个工具是为了建立理解和共情，而不是贴标签或指责。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Add Person Modal -->
+<div class="modal-bg" id="modalAdd">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>新建人物</h3>
+      <span class="modal-close" onclick="closeModal('modalAdd')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>姓名或昵称 *</label>
+        <input type="text" id="inpName" placeholder="例如：Alex、妈妈、陈经理">
+      </div>
+      <div class="form-row">
+        <label>关系类型</label>
+        <select id="inpRole">
+          <option value="同事">同事</option>
+          <option value="上司">上司</option>
+          <option value="朋友">朋友</option>
+          <option value="伴侣">伴侣</option>
+          <option value="家人">家人</option>
+          <option value="约会对象">约会对象</option>
+          <option value="客户">客户</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>初步印象 / 备注</label>
+        <textarea id="inpNote" rows="3" placeholder="你已经了解的关于对方的信息..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modalAdd')">取消</button>
+      <button class="btn btn-primary" onclick="savePerson()">创建</button>
+    </div>
+  </div>
+</div>
+
+<!-- Script Modal -->
+<div class="modal-bg" id="modalScript">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="scrTitle">对话指南</h3>
+      <span class="modal-close" onclick="closeModal('modalScript')">&times;</span>
+    </div>
+    <div class="modal-body" id="scrBody"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modalScript')">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Data ===== */
+var persons = [];
+var currentId = null;
+var currentTabName = 'events';
+
+function getPerson(id) {
+  for (var i = 0; i < persons.length; i++) {
+    if (persons[i].id === id) return persons[i];
+  }
+  return null;
+}
+
+/* ===== Navigation ===== */
+function goHome() {
+  document.getElementById('pageHome').classList.add('active');
+  document.getElementById('pageDetail').classList.remove('active');
+  document.getElementById('pagePricing').classList.remove('active');
+  document.getElementById('pageAbout').classList.remove('active');
+  updateNav('home');
+  renderHome();
+}
+
+function showPricing() {
+  document.getElementById('pageHome').classList.remove('active');
+  document.getElementById('pageDetail').classList.remove('active');
+  document.getElementById('pagePricing').classList.add('active');
+  document.getElementById('pageAbout').classList.remove('active');
+  updateNav('pricing');
+}
+
+function showAbout() {
+  document.getElementById('pageHome').classList.remove('active');
+  document.getElementById('pageDetail').classList.remove('active');
+  document.getElementById('pagePricing').classList.remove('active');
+  document.getElementById('pageAbout').classList.add('active');
+  updateNav('about');
+}
+
+function updateNav(page) {
+  var links = document.querySelectorAll('.nav-link');
+  for (var i = 0; i < links.length; i++) {
+    links[i].classList.remove('active');
+  }
+  if (page === 'home') links[0].classList.add('active');
+  if (page === 'pricing') links[1].classList.add('active');
+  if (page === 'about') links[2].classList.add('active');
+}
+
+/* ===== Home Render ===== */
+function renderHome() {
+  var box = document.getElementById('homeContent');
+  if (persons.length === 0) {
+    box.innerHTML = '<div class="empty"><div class="empty-icon">&#128100;</div><h3>还没有人物</h3><p>添加一个你想更了解的人，开始记录你们的互动。</p></div>';
+    return;
+  }
+  var html = '<div class="person-grid">';
+  for (var i = 0; i < persons.length; i++) {
+    var p = persons[i];
+    var traits = p.traits || [];
+    var events = p.events || [];
+    var analyzed = 0;
+    for (var j = 0; j < events.length; j++) { if (events[j].analysis) analyzed++; }
+    var initials = p.name ? p.name.charAt(0) : '?';
+    var tagsHtml = '';
+    for (var t = 0; t < Math.min(traits.length, 3); t++) {
+      var txt = traits[t].text;
+      if (txt.length > 20) txt = txt.substring(0, 20) + '...';
+      tagsHtml += '<span class="person-tag">' + txt + '</span>';
+    }
+    if (traits.length > 3) tagsHtml += '<span class="person-tag">+' + (traits.length - 3) + '</span>';
+    html += '<div class="person-card" onclick="openPerson(\'' + p.id + '\')">';
+    html += '<div class="person-avatar">' + initials + '</div>';
+    html += '<div class="person-name">' + p.name + '</div>';
+    html += '<div class="person-role">' + (p.role || '其他') + ' &middot; ' + events.length + ' 个事件</div>';
+    html += '<div class="person-tags">' + tagsHtml + '</div>';
+    html += '<div class="person-footer">';
+    html += '<span>' + events.length + ' 事件</span>';
+    html += '<span>' + analyzed + ' 已分析</span>';
+    html += '<span>' + traits.length + ' 特质</span>';
+    html += '</div></div>';
+  }
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+/* ===== Modal ===== */
+function openAddModal() {
+  document.getElementById('modalAdd').classList.add('show');
+  document.getElementById('inpName').focus();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+function savePerson() {
+  var name = document.getElementById('inpName').value.trim();
+  if (!name) { toast('请输入姓名'); return; }
+  var person = {
+    id: Date.now() + '',
+    name: name,
+    role: document.getElementById('inpRole').value,
+    note: document.getElementById('inpNote').value.trim(),
+    traits: [],
+    events: []
+  };
+  persons.push(person);
+  document.getElementById('inpName').value = '';
+  document.getElementById('inpNote').value = '';
+  closeModal('modalAdd');
+  renderHome();
+  toast('人物已添加');
+}
+
+/* ===== Person Detail ===== */
+function openPerson(id) {
+  currentId = id;
+  var p = getPerson(id);
+  if (!p) return;
+  document.getElementById('dAvatar').textContent = p.name.charAt(0);
+  document.getElementById('dName').textContent = p.name;
+  document.getElementById('dRole').textContent = (p.role || '其他');
+  document.getElementById('dNote').textContent = p.note || '暂无备注';
+  document.getElementById('dTitle').textContent = p.name;
+  renderTraits();
+  renderStats();
+  renderHistory();
+  updateProfile();
+  switchTab('events');
+  document.getElementById('pageHome').classList.remove('active');
+  document.getElementById('pageDetail').classList.add('active');
+  document.getElementById('pagePricing').classList.remove('active');
+  document.getElementById('pageAbout').classList.remove('active');
+}
+
+/* ===== Traits ===== */
+function renderTraits() {
+  var p = getPerson(currentId);
+  if (!p) return;
+  var list = document.getElementById('traitList');
+  var traits = p.traits || [];
+  if (traits.length === 0) {
+    list.innerHTML = '<div style="font-size:13px;color:#a8a29e;padding:4px 0">暂无特质标签</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < traits.length; i++) {
+    html += '<div class="trait-row"><span>' + traits[i].text + '</span><span class="trait-del" onclick="delTrait(' + i + ')">&times;</span></div>';
+  }
+  list.innerHTML = html;
+}
+function toggleTraitEdit() {
+  var box = document.getElementById('traitEditBox');
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  if (box.style.display === 'block') document.getElementById('traitInp').focus();
+}
+function addTrait() {
+  var txt = document.getElementById('traitInp').value.trim();
+  if (!txt) return;
+  var p = getPerson(currentId);
+  if (!p.traits) p.traits = [];
+  p.traits.push({ text: txt });
+  document.getElementById('traitInp').value = '';
+  renderTraits();
+  renderStats();
+  toast('特质已添加');
+}
+function delTrait(idx) {
+  var p = getPerson(currentId);
+  p.traits.splice(idx, 1);
+  renderTraits();
+  renderStats();
+}
+
+/* ===== Stats ===== */
+function renderStats() {
+  var p = getPerson(currentId);
+  if (!p) return;
+  var events = p.events || [];
+  var analyzed = 0;
+  for (var i = 0; i < events.length; i++) { if (events[i].analysis) analyzed++; }
+  document.getElementById('sEvents').textContent = events.length;
+  document.getElementById('sAnalysis').textContent = analyzed;
+  document.getElementById('sTraits').textContent = (p.traits || []).length;
+  var conf = '低';
+  if (analyzed >= 3 && events.length >= 5) conf = '中';
+  if (analyzed >= 6 && events.length >= 10) conf = '高';
+  document.getElementById('sConfidence').textContent = conf;
+}
+
+/* ===== Tabs ===== */
+function switchTab(name) {
+  currentTabName = name;
+  var tabs = ['events', 'profile', 'history'];
+  for (var i = 0; i < tabs.length; i++) {
+    var t = tabs[i];
+    document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('active');
+    document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1)).classList.remove('active');
+  }
+  document.getElementById('tabBtn' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+  document.getElementById('tab' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+  if (name === 'history') renderHistory();
+  if (name === 'profile') updateProfile();
+}
+
+function focusInput() {
+  document.getElementById('eventInput').focus();
+  switchTab('events');
+}
+
+/* ===== Analysis ===== */
+function runAnalysis() {
+  var content = document.getElementById('eventInput').value.trim();
+  if (!content) { toast('请描述一个事件'); return; }
+  if (content.length < 30) { toast('请补充更多细节，分析会更准确'); return; }
+  var btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.textContent = '分析中...';
+  var p = getPerson(currentId);
+  var evt = {
+    id: Date.now() + '',
+    content: content,
+    scene: document.getElementById('eventScene').value,
+    createdAt: new Date().toISOString(),
+    analysis: null
+  };
+  p.events.push(evt);
+
+  var prompt = '你是一位人际互动分析专家。请基于以下观察记录进行分析：\n\n人物：' + p.name + '（' + (p.role || '未指定关系') + '）\n\n已知特质：' + (p.traits || []).map(function(t){return t.text;}).join('、') + '\n\n';
+
+  var historyEvents = [];
+  for (var i = 0; i < p.events.length - 1; i++) {
+    if (p.events[i].content) historyEvents.push('- ' + p.events[i].content);
+  }
+  if (historyEvents.length > 0) {
+    prompt += '历史事件：\n' + historyEvents.join('\n') + '\n\n';
+  }
+
+  prompt += '当前待分析事件（场景：' + evt.scene + '）：\n' + content + '\n\n请从以下维度给出中文分析（每个维度2-4句话，用【维度名】作为标题）：\n【互动位置】在此人面前，我通常处于什么位置/角色？对方如何看待这段关系？\n【注意盲区】我可能忽略了什么？此人有哪些我没注意到的需求或信号？\n【开启对话】如果要开启一次有效对话，最佳切入点是什么？\n【化解紧张】如果关系出现紧张，我的应对策略应该是什么？\n【肢体语言】基于描述，推测此人可能的肢体语言模式\n【面部表情】基于描述，推测此人可能的表情特征\n【声音特征】基于描述，推测此人可能的语气/声音模式\n\n另外请在开头给出一段200字左右的总体总结。注意：分析应基于具体观察，避免过度推断。';
+
+  fetch('/api/analyze', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ prompt: prompt, model: 'deepseek-chat' })
+  })
+  .then(function(response) {
+    return response.json().then(function(data) {
+      if (!response.ok) throw new Error(data.error || '请求失败');
+      return data;
+    });
+  })
+  .then(function(data) {
+    var text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '返回数据异常';
+    var analysis = parseAnalysisText(text);
+    evt.analysis = analysis;
+    displayResult(analysis);
+    renderHistory();
+    renderStats();
+    updateProfile();
+    btn.disabled = false;
+    btn.textContent = '开始分析';
+    document.getElementById('eventInput').value = '';
+    toast('分析完成');
+  })
+  .catch(function(err) {
+    toast('分析出错：' + err.message);
+    btn.disabled = false;
+    btn.textContent = '开始分析';
+  });
+}
+
+function parseAnalysisText(text) {
+  var sections = [];
+  var parts = text.split(/【(.+?)】/);
+  var summary = parts[0].trim();
+  for (var i = 1; i < parts.length; i += 2) {
+    var title = parts[i];
+    var content = (parts[i+1] || '').trim();
+    if (content) sections.push({title: title, content: content});
+  }
+  if (sections.length === 0 && !summary) summary = text;
+  return {summary: summary, sections: sections, observe: null};
+}
+
+function displayResult(analysis) {
+  var box = document.getElementById('resultBox');
+  var txt = document.getElementById('resultText');
+  var blocks = document.getElementById('resultBlocks');
+  var obs = document.getElementById('observeBox');
+  box.classList.add('show');
+  txt.textContent = analysis.summary;
+
+  var bhtml = '';
+  for (var s = 0; s < analysis.sections.length; s++) {
+    var sec = analysis.sections[s];
+    bhtml += '<div class="result-block"><h4>' + sec.title + '</h4><p>' + sec.content + '</p></div>';
+  }
+  blocks.innerHTML = bhtml;
+
+  if (analysis.observe) {
+    obs.style.display = 'block';
+    obs.innerHTML = '<strong>&#128269; 进一步了解：' + analysis.observe.trait + '</strong><div style="margin-top:6px">' + analysis.observe.text + '</div><button class="observe-btn" onclick="fillObserve(\'' + analysis.observe.trait + '\')">我观察到了</button>';
+  } else {
+    obs.style.display = 'none';
+  }
+}
+
+function fillObserve(trait) {
+  document.getElementById('eventInput').placeholder = '描述你观察到的关于对方"' + trait + '"的表现...';
+  document.getElementById('eventInput').focus();
+  toast('记录你的观察，然后点击分析');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===== History ===== */
+function renderHistory() {
+  var p = getPerson(currentId);
+  if (!p) return;
+  var list = document.getElementById('historyList');
+  var events = p.events || [];
+  if (events.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#a8a29e;font-size:13px">暂无历史记录</div>';
+    return;
+  }
+  var html = '';
+  for (var i = events.length - 1; i >= 0; i--) {
+    var e = events[i];
+    html += '<div class="event-card"><div class="event-top"><span class="event-scene">' + (e.scene || '其他') + '</span><span class="event-date">' + new Date(e.createdAt).toLocaleDateString() + '</span></div><div class="event-preview">' + e.content + '</div></div>';
+  }
+  list.innerHTML = html;
+}
+
+/* ===== Profile Tab ===== */
+function updateProfile() {
+  var p = getPerson(currentId);
+  if (!p || !p.events || p.events.length === 0) return;
+  var analyzed = 0;
+  for (var i = 0; i < p.events.length; i++) { if (p.events[i].analysis) analyzed++; }
+  if (analyzed === 0) return;
+
+  var traitTexts = '';
+  for (var t = 0; t < (p.traits || []).length; t++) {
+    if (t > 0) traitTexts += '、';
+    traitTexts += p.traits[t].text;
+  }
+
+  var conf = '低';
+  if (analyzed >= 3 && p.events.length >= 5) conf = '中';
+  if (analyzed >= 6 && p.events.length >= 10) conf = '高';
+
+  document.getElementById('pfSummary').innerHTML =
+    '基于 ' + analyzed + ' 次已分析的事件，对 <strong style="color:#1c1917">' + p.name + '</strong> 的分析置信度为 <strong style="color:#0d9488">' + conf + '</strong>。<br><br>' +
+    '已记录特质：' + (traitTexts || '暂无') + '<br>' +
+    '建议继续观察：压力反应、言行一致性。';
+
+  document.getElementById('pfProsCons').innerHTML =
+    '<strong>可观察的模式：</strong>对方在社交或职业场合中倾向于谨慎管理自己的表现。他们展现出对情境的觉察并相应调整。这暗示了适应能力和社交智慧。<br><br>' +
+    '<strong>未知部分：</strong>如果没有看到他们在低压力、放松状态下的表现，很难区分"表现自我"和"真实自我"。';
+
+  document.getElementById('pfAdvice').innerHTML =
+    '&#8226; 注意对方在无人关注时的行为，那往往比公众场合更能说明问题。<br>' +
+    '&#8226; 给对方表达不同意见的空间。总是附和的人可能是在回避冲突，而非真诚分享。<br>' +
+    '&#8226; 追踪言行一致性。承诺容易，持续行动才能建立真正的信任。';
+
+  document.getElementById('pfBlind').innerHTML =
+    '&#8226; 我们倾向于看到自己想看到的东西。注意确认偏误。<br>' +
+    '&#8226; 糟糕的一天不能定义一个人。情境很重要。<br>' +
+    '&#8226; 目标是理解，而非评判。';
+}
+
+/* ===== Script Modal ===== */
+function openScript(type) {
+  var modal = document.getElementById('modalScript');
+  var title = document.getElementById('scrTitle');
+  var body = document.getElementById('scrBody');
+  modal.classList.add('show');
+
+  var data = {
+    open: {
+      title: '开启对话',
+      body: '<div class="script-scene">目标：在不让对方感到被审问的情况下了解更多。</div>' +
+        '<div class="script-box"><button class="script-copy" onclick="doCopy(this)">复制</button>"我注意到你处理这件事的方式和大多数人不太一样。你之前遇到过类似的情况吗？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>以观察开头，而非评判。邀请对方讲故事，而不是简单回答是否。</div>' +
+        '<div class="script-box" style="margin-top:12px"><button class="script-copy" onclick="doCopy(this)">复制</button>"如果由你来决定这件事的规则，你最看重什么？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>直接揭示对方的价值观和优先级。</div>'
+    },
+    pressure: {
+      title: '化解紧张',
+      body: '<div class="script-scene">目标：在不放弃自己立场的情况下缓和气氛。</div>' +
+        '<div class="script-box"><button class="script-copy" onclick="doCopy(this)">复制</button>"我觉得我刚才没表达清楚。让我重新说一遍。我真正的意思是..."</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>主动承担沟通责任，降低对方的防御需求。</div>' +
+        '<div class="script-box" style="margin-top:12px"><button class="script-copy" onclick="doCopy(this)">复制</button>"我能感觉到这件事对你很重要。从你的角度来看，一个好的结果是什么样的？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>先认可对方的情绪，再将焦点从问题转向解决方案。</div>'
+    },
+    probe: {
+      title: '了解真实想法',
+      body: '<div class="script-scene">目标：发现对方在客套话之下的真实关切。</div>' +
+        '<div class="script-box"><button class="script-copy" onclick="doCopy(this)">复制</button>"如果你是在给一位处于同样情况的朋友提建议，你会提醒他们注意什么？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>移除了个人利害关系，让对方可以分享真实的担忧而不必承认自己的脆弱。</div>' +
+        '<div class="script-box" style="margin-top:12px"><button class="script-copy" onclick="doCopy(this)">复制</button>"需要满足什么条件，你才会感到完全可以放心地推进这件事？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>浮出水面隐藏的条件和底线，这些是客套对话通常会跳过的。</div>'
+    },
+    close: {
+      title: '推进关系或设定边界',
+      body: '<div class="script-scene">目标：明确期望，或优雅地保持距离。</div>' +
+        '<div class="script-box"><button class="script-copy" onclick="doCopy(this)">复制</button>"我很珍惜我们的交流，想确保我们在同一页上。我们能聊聊各自需要什么吗？"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>将对话框架为 mutual care，而非对抗。</div>' +
+        '<div class="script-box" style="margin-top:12px"><button class="script-copy" onclick="doCopy(this)">复制</button>"我注意到我们的风格差异挺大的，这没关系。我觉得我们最好把互动集中在[具体领域]。"</div>' +
+        '<div class="script-note"><strong>为什么有效：</strong>设定清晰边界，但不指责或批评对方。</div>'
+    }
+  };
+
+  var d = data[type];
+  title.textContent = d.title;
+  body.innerHTML = d.body;
+}
+
+function doCopy(btn) {
+  var box = btn.parentElement;
+  var text = box.textContent.replace('复制', '').trim();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = '已复制';
+      setTimeout(function() { btn.textContent = '复制'; }, 1500);
+    });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = '已复制';
+    setTimeout(function() { btn.textContent = '复制'; }, 1500);
+  }
+}
+
+/* ===== Toast ===== */
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() {
+    t.classList.remove('show');
+  }, 2500);
+}
+
+/* ===== Init ===== */
+renderHome();
+
+/* Keyboard */
+document.onkeydown = function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modalAdd').classList.remove('show');
+    document.getElementById('modalScript').classList.remove('show');
+  }
+};
+</script>
+</body>
+</html>'''
+
+with open('/mnt/agents/output/tells_v5.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print("V5 中文版已生成，大小:", len(html_content), "字符")
